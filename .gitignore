@@ -1,0 +1,14 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Build / tooling output (if rendering tools are added later)
+dist/
+build/
+node_modules/
+__pycache__/
+*.pyc

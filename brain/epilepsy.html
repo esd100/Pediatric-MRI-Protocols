@@ -1,0 +1,108 @@
+<!doctype html>
+<!--
+  Brain MRI — Pediatric Epilepsy Protocol (HTML rendering)
+  Source of truth: epilepsy.yaml — keep this file in sync with it.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brain MRI — Pediatric Epilepsy Protocol</title>
+  <style>
+    :root { --accent: #1f6feb; --bg: #ffffff; --fg: #1c2128; --muted: #57606a; --border: #d0d7de; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+           color: var(--fg); background: var(--bg); margin: 0; padding: 2rem;
+           max-width: 64rem; margin-inline: auto; line-height: 1.5; }
+    h1 { color: var(--accent); margin-bottom: .25rem; }
+    .disclaimer { background: #fff8c5; border: 1px solid #d4a72c; border-radius: 6px;
+                  padding: .75rem 1rem; font-size: .9rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left;
+             vertical-align: top; font-size: .9rem; }
+    th { background: #f6f8fa; }
+    .meta td:first-child { font-weight: 600; width: 12rem; }
+    h2 { border-bottom: 2px solid var(--border); padding-bottom: .25rem; margin-top: 2rem; }
+    .muted { color: var(--muted); }
+    code { background: #f6f8fa; padding: .1rem .3rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Brain MRI — Pediatric Epilepsy Protocol</h1>
+  <p class="disclaimer">⚠️ Parameter values are illustrative starting points only.
+     Validate against your scanner, software version, SAR limits, and patient size
+     before clinical use.</p>
+
+  <table class="meta">
+    <tr><td>ID</td><td><code>brain-epilepsy</code></td></tr>
+    <tr><td>Region</td><td>brain</td></tr>
+    <tr><td>Indication</td><td>Seizures / suspected epileptogenic lesion</td></tr>
+    <tr><td>Version</td><td>1.0.0</td></tr>
+    <tr><td>Last updated</td><td>2026-06-18</td></tr>
+    <tr><td>Field strength</td><td>1.5T, 3T</td></tr>
+    <tr><td>Est. scan time</td><td>~40 min</td></tr>
+  </table>
+
+  <h2>Clinical</h2>
+  <p><strong>Indications</strong></p>
+  <ul>
+    <li>New-onset focal or unexplained seizures</li>
+    <li>Drug-resistant epilepsy / pre-surgical evaluation</li>
+    <li>Suspected focal cortical dysplasia or hippocampal sclerosis</li>
+    <li>Surveillance of a known epileptogenic lesion</li>
+  </ul>
+  <p><strong>Contraindications</strong></p>
+  <ul>
+    <li>MR-unsafe implant or device (absolute)</li>
+    <li>Uncontrolled patient motion without safe sedation option (relative)</li>
+  </ul>
+  <p><strong>Key questions</strong></p>
+  <ul>
+    <li>Is there a structural epileptogenic substrate?</li>
+    <li>Is there hippocampal asymmetry, atrophy, or signal change?</li>
+    <li>Is there focal cortical dysplasia or a malformation of cortical development?</li>
+  </ul>
+
+  <h2>Patient preparation</h2>
+  <ul>
+    <li><strong>Sedation:</strong> Generally required for children under ~6 years or
+        those unable to remain still for ~40 minutes. Coordinate with
+        anesthesia/sedation per policy. Older cooperative children may scan awake;
+        feed-and-wrap for infants.</li>
+    <li><strong>NPO status:</strong> Per sedation/anesthesia policy if sedated; none if awake.</li>
+    <li><strong>Coil:</strong> Dedicated multichannel head coil (≥16-channel preferred at 3T).</li>
+    <li><strong>Positioning:</strong> Supine, head first. Align temporal-lobe sequences
+        oblique coronal, perpendicular to the long axis of the hippocampus.</li>
+    <li><strong>Safety screening:</strong> Standard MR screening including VNS and prior
+        epilepsy surgery hardware; confirm conditional status and parameter limits.</li>
+  </ul>
+
+  <h2>Contrast</h2>
+  <ul>
+    <li><strong>Required:</strong> Conditional</li>
+    <li><strong>Agent:</strong> macrocyclic gadolinium</li>
+    <li><strong>Dose:</strong> 0.1 mmol/kg</li>
+    <li><strong>Notes:</strong> Not routine for uncomplicated epilepsy screening. Add when
+        tumor, infection, inflammation, or a vascular malformation is suspected. Screen
+        renal function per policy.</li>
+  </ul>
+
+  <h2>Sequences</h2>
+  <p class="muted">Parameters are starting points, not validated settings.</p>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Sequence</th><th>Plane</th><th>Weighting</th><th>Phase</th><th>Purpose</th><th>Key parameters</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>3D Sagittal T1 MPRAGE/BRAVO</td><td>3D</td><td>T1</td><td>Pre</td><td>Volumetric anatomy, reformats, cortex</td><td>TR 2000 / TE 3.0 / TI 900; 1.0 mm iso; FOV 230</td></tr>
+      <tr><td>2</td><td>Axial T2 FSE</td><td>Axial</td><td>T2</td><td>Pre</td><td>Whole-brain T2 survey</td><td>TR 4500 / TE 90; 3.0 mm; FOV 220</td></tr>
+      <tr><td>3</td><td>Axial FLAIR</td><td>Axial</td><td>FLAIR</td><td>Pre</td><td>Cortical/subcortical signal, gliosis</td><td>TR 9000 / TE 120 / TI 2500; 3.0 mm; FOV 220</td></tr>
+      <tr><td>4</td><td>Oblique Coronal T2 FSE (hippocampal)</td><td>Oblique</td><td>T2</td><td>Pre</td><td>Thin-section temporal lobes</td><td>TR 5000 / TE 100; 2.0 mm, no gap; FOV 180</td></tr>
+      <tr><td>5</td><td>Oblique Coronal FLAIR (hippocampal)</td><td>Oblique</td><td>FLAIR</td><td>Pre</td><td>Mesial temporal sclerosis</td><td>TR 9000 / TE 120 / TI 2500; 2.0 mm; FOV 180</td></tr>
+      <tr><td>6</td><td>Axial DWI/ADC</td><td>Axial</td><td>DWI</td><td>Pre</td><td>Ischemia, status-related change, abscess</td><td>b = 0, 1000; 4.0 mm; FOV 230</td></tr>
+      <tr><td>7</td><td>Axial SWI</td><td>Axial</td><td>SWI</td><td>Pre</td><td>Microhemorrhage, calcification, cavernoma</td><td>TR 28 / TE 20; 2.0 mm; FOV 220</td></tr>
+      <tr><td>8</td><td>Post-contrast 3D T1 (conditional)</td><td>3D</td><td>T1</td><td>Post</td><td>Enhancing lesion characterization</td><td>TR 2000 / TE 3.0 / TI 900; 1.0 mm iso — only if contrast indicated</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

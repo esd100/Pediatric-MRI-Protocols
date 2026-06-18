@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  Pediatric MRI Protocol — TEMPLATE (HTML rendering)
+  Copy into a region folder, rename to match the protocol id, and fill in.
+  The matching .yaml file is the source of truth — keep this in sync with it.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>&lt;Region&gt; MRI — &lt;Indication&gt; Protocol</title>
+  <style>
+    :root { --accent: #1f6feb; --bg: #ffffff; --fg: #1c2128; --muted: #57606a; --border: #d0d7de; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+           color: var(--fg); background: var(--bg); margin: 0; padding: 2rem;
+           max-width: 60rem; margin-inline: auto; line-height: 1.5; }
+    h1 { color: var(--accent); margin-bottom: .25rem; }
+    .disclaimer { background: #fff8c5; border: 1px solid #d4a72c; border-radius: 6px;
+                  padding: .75rem 1rem; font-size: .9rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left;
+             vertical-align: top; font-size: .92rem; }
+    th { background: #f6f8fa; }
+    .meta td:first-child { font-weight: 600; width: 12rem; }
+    h2 { border-bottom: 2px solid var(--border); padding-bottom: .25rem; margin-top: 2rem; }
+    .muted { color: var(--muted); }
+    code { background: #f6f8fa; padding: .1rem .3rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>&lt;Region&gt; MRI — &lt;Indication&gt; Protocol</h1>
+  <p class="disclaimer">⚠️ Reference template only — validate all parameters locally before clinical use.</p>
+
+  <table class="meta">
+    <tr><td>ID</td><td><code>region-indication</code></td></tr>
+    <tr><td>Region</td><td>brain</td></tr>
+    <tr><td>Indication</td><td><em>short clinical indication</em></td></tr>
+    <tr><td>Version</td><td>0.1.0</td></tr>
+    <tr><td>Last updated</td><td>2026-01-01</td></tr>
+    <tr><td>Field strength</td><td>1.5T, 3T</td></tr>
+    <tr><td>Est. scan time</td><td>~30 min</td></tr>
+  </table>
+
+  <h2>Clinical</h2>
+  <ul>
+    <li><strong>Indications:</strong> <em>scenario 1</em></li>
+    <li><strong>Contraindications:</strong> <em>absolute or relative contraindication</em></li>
+    <li><strong>Key questions:</strong> <em>what is the radiologist trying to answer?</em></li>
+  </ul>
+
+  <h2>Patient preparation</h2>
+  <ul>
+    <li><strong>Sedation:</strong> <em>guidance by age</em></li>
+    <li><strong>NPO status:</strong> <em>fasting requirement</em></li>
+    <li><strong>Coil:</strong> <em>recommended coil(s)</em></li>
+    <li><strong>Positioning:</strong> <em>positioning notes</em></li>
+    <li><strong>Safety screening:</strong> <em>implant/device screening notes</em></li>
+  </ul>
+
+  <h2>Contrast</h2>
+  <ul>
+    <li><strong>Required:</strong> No</li>
+    <li><strong>Agent:</strong> macrocyclic gadolinium</li>
+    <li><strong>Dose:</strong> 0.1 mmol/kg</li>
+    <li><strong>Notes:</strong> <em>renal screening, timing, etc.</em></li>
+  </ul>
+
+  <h2>Sequences</h2>
+  <p class="muted">Parameters are starting points, not validated settings.</p>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Sequence</th><th>Plane</th><th>Weighting</th><th>Phase</th><th>Purpose</th><th>Key parameters</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Axial T2 FSE</td><td>Axial</td><td>T2</td><td>Pre</td><td><em>why included</em></td><td>TR/TE …, slice … mm, FOV … mm</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

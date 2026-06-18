@@ -1,0 +1,53 @@
+# Pediatric MRI Protocol — TEMPLATE
+# Copy this file into a region folder, rename to match `metadata.id`,
+# and fill in every field. YAML is the source of truth; keep .md and .html in sync.
+# See CONTRIBUTING.md for the full field reference.
+
+metadata:
+  id: region-indication          # kebab-case slug, must be unique
+  title: "<Region> MRI — <Indication> Protocol"
+  region: brain                  # brain | spine | head-neck | chest | cardiac |
+                                 # abdomen | pelvis | musculoskeletal | vascular | whole-body
+  indication: "<short clinical indication>"
+  version: 0.1.0
+  last_updated: 2026-01-01       # YYYY-MM-DD
+  authors:
+    - "<name or initials>"
+  field_strength: ["1.5T", "3T"]
+  estimated_scan_time_min: 30
+
+clinical:
+  indications:
+    - "<scenario 1>"
+  contraindications:
+    - "<absolute or relative contraindication>"
+  key_questions:
+    - "<what is the radiologist trying to answer?>"
+
+patient_preparation:
+  sedation: "<sedation/anesthesia guidance by age>"
+  npo_status: "<fasting requirement, often sedation-driven>"
+  coil: "<recommended coil(s)>"
+  positioning: "<positioning notes>"
+  safety_screening: "<implant/device screening notes>"
+
+contrast:
+  required: false                # true | false | conditional
+  agent: "macrocyclic gadolinium"
+  dose: "0.1 mmol/kg"
+  notes: "<renal screening, timing, etc.>"
+
+# Sequences in scan order. Parameters are STARTING POINTS — validate locally.
+sequences:
+  - name: "<e.g. Axial T2 FSE>"
+    plane: axial                 # axial | sagittal | coronal | oblique | 3D
+    weighting: T2                # T1 | T2 | FLAIR | DWI | SWI | T2* | PD | ...
+    purpose: "<why this sequence is included>"
+    phase: pre-contrast          # pre-contrast | post-contrast | n/a
+    parameters:
+      tr_ms: 0
+      te_ms: 0
+      slice_thickness_mm: 0
+      fov_mm: 0
+      matrix: "0x0"
+    notes: "<optional acquisition tips>"

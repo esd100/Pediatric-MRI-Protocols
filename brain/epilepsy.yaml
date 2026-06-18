@@ -1,0 +1,160 @@
+# Pediatric MRI Protocol — WORKED EXAMPLE
+# Brain MRI for epilepsy / seizure work-up (HARP-style dedicated epilepsy protocol).
+# YAML is the source of truth; epilepsy.md and epilepsy.html mirror this file.
+#
+# ⚠️ Parameter values are illustrative STARTING POINTS only. Validate against your
+#    scanner, software version, SAR limits, and patient size before clinical use.
+
+metadata:
+  id: brain-epilepsy
+  title: "Brain MRI — Pediatric Epilepsy Protocol"
+  region: brain
+  indication: "Seizures / suspected epileptogenic lesion"
+  version: 1.0.0
+  last_updated: 2026-06-18
+  authors:
+    - "Pediatric MRI Protocols contributors"
+  field_strength: ["1.5T", "3T"]
+  estimated_scan_time_min: 40
+
+clinical:
+  indications:
+    - "New-onset focal or unexplained seizures"
+    - "Drug-resistant epilepsy / pre-surgical evaluation"
+    - "Suspected focal cortical dysplasia or hippocampal sclerosis"
+    - "Surveillance of a known epileptogenic lesion"
+  contraindications:
+    - "MR-unsafe implant or device (absolute)"
+    - "Uncontrolled patient motion without safe sedation option (relative)"
+  key_questions:
+    - "Is there a structural epileptogenic substrate?"
+    - "Is there hippocampal asymmetry, atrophy, or signal change?"
+    - "Is there focal cortical dysplasia or a malformation of cortical development?"
+
+patient_preparation:
+  sedation: >-
+    Generally required for children under ~6 years or those unable to remain
+    still for ~40 minutes. Coordinate with anesthesia/sedation service per
+    institutional policy. Older cooperative children may scan awake with
+    coaching and a feed-and-wrap approach for infants.
+  npo_status: "Per sedation/anesthesia policy if sedated; none required if awake."
+  coil: "Dedicated multichannel head coil (≥16-channel preferred at 3T)."
+  positioning: >-
+    Supine, head first. Align acquisitions to the long axis of the hippocampus
+    for the dedicated temporal-lobe sequences (oblique coronal perpendicular to
+    the hippocampal long axis).
+  safety_screening: >-
+    Standard MR safety screening including vagus nerve stimulator (VNS) and prior
+    epilepsy surgery hardware. Confirm conditional status and parameter limits.
+
+contrast:
+  required: conditional
+  agent: "macrocyclic gadolinium"
+  dose: "0.1 mmol/kg"
+  notes: >-
+    Not routine for uncomplicated epilepsy screening. Add when tumor, infection,
+    inflammation, or a vascular malformation is suspected. Screen renal function
+    per policy.
+
+sequences:
+  - name: "3D Sagittal T1 MPRAGE/BRAVO"
+    plane: 3D
+    weighting: T1
+    purpose: "High-resolution volumetric anatomy; reformat in any plane; cortical assessment."
+    phase: pre-contrast
+    parameters:
+      tr_ms: 2000
+      te_ms: 3.0
+      ti_ms: 900
+      slice_thickness_mm: 1.0
+      fov_mm: 230
+      matrix: "256x256"
+    notes: "Isotropic 1 mm voxels for multiplanar reformats and volumetry."
+
+  - name: "Axial T2 FSE"
+    plane: axial
+    weighting: T2
+    purpose: "Whole-brain T2 survey; signal abnormality, atrophy, structural lesions."
+    phase: pre-contrast
+    parameters:
+      tr_ms: 4500
+      te_ms: 90
+      slice_thickness_mm: 3.0
+      fov_mm: 220
+      matrix: "320x256"
+
+  - name: "Axial FLAIR"
+    plane: axial
+    weighting: FLAIR
+    purpose: "Cortical/subcortical signal change, gliosis, periventricular lesions."
+    phase: pre-contrast
+    parameters:
+      tr_ms: 9000
+      te_ms: 120
+      ti_ms: 2500
+      slice_thickness_mm: 3.0
+      fov_mm: 220
+      matrix: "288x224"
+
+  - name: "Oblique Coronal T2 FSE (hippocampal)"
+    plane: oblique
+    weighting: T2
+    purpose: "Thin-section temporal lobes for hippocampal sclerosis assessment."
+    phase: pre-contrast
+    parameters:
+      tr_ms: 5000
+      te_ms: 100
+      slice_thickness_mm: 2.0
+      fov_mm: 180
+      matrix: "384x288"
+    notes: "Angle perpendicular to the long axis of the hippocampus; no gap."
+
+  - name: "Oblique Coronal FLAIR (hippocampal)"
+    plane: oblique
+    weighting: FLAIR
+    purpose: "Hippocampal/temporal signal change and mesial temporal sclerosis."
+    phase: pre-contrast
+    parameters:
+      tr_ms: 9000
+      te_ms: 120
+      ti_ms: 2500
+      slice_thickness_mm: 2.0
+      fov_mm: 180
+      matrix: "320x256"
+
+  - name: "Axial DWI/ADC"
+    plane: axial
+    weighting: DWI
+    purpose: "Acute ischemia, status-epilepticus–related diffusion change, abscess."
+    phase: pre-contrast
+    parameters:
+      b_values: [0, 1000]
+      slice_thickness_mm: 4.0
+      fov_mm: 230
+      matrix: "128x128"
+
+  - name: "Axial SWI"
+    plane: axial
+    weighting: SWI
+    purpose: "Microhemorrhage, calcification, cavernous malformation, vascular lesions."
+    phase: pre-contrast
+    parameters:
+      tr_ms: 28
+      te_ms: 20
+      slice_thickness_mm: 2.0
+      fov_mm: 220
+      matrix: "320x256"
+
+  - name: "Axial/Coronal Post-contrast 3D T1 (conditional)"
+    plane: 3D
+    weighting: T1
+    purpose: "Enhancing lesion characterization when contrast is indicated."
+    phase: post-contrast
+    parameters:
+      tr_ms: 2000
+      te_ms: 3.0
+      ti_ms: 900
+      slice_thickness_mm: 1.0
+      fov_mm: 230
+      matrix: "256x256"
+    notes: "Only when contrast indicated (see contrast.notes). Reformat as needed."
